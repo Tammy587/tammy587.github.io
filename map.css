@@ -1,0 +1,90 @@
+/* map.css: the map page's own rules. style.css loads first and gives
+   the page my A1 fonts, palette, header and footer. */
+
+/* style.css colours links green, which is hard to read on the green
+   footer, so the footer's links are white like its text. */
+footer a {
+    color: #ffffff;
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    position: static;
+}
+
+/* The map and the 3D layer share one box. The canvas sits on top of the
+   map and lets every click and drag through to it. */
+.map-wrap {
+    position: relative;
+    height: 70vh;
+    min-height: 320px;
+}
+
+#map {
+    height: 100%;
+}
+
+/* Leaflet draws its tiles at z-index 200 and its zoom buttons and
+   credit line at 800 and above, so 500 puts the pin between them. */
+#scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 500;
+    pointer-events: none;
+}
+
+/* The distance form, in the A1 palette. */
+.distance-form {
+    margin-top: 1.5rem;
+}
+
+.distance-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.distance-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.distance-form input {
+    font: inherit;
+    width: 6em;
+    padding: 0.4rem 0.6rem;
+    text-transform: uppercase;
+    border: 1px solid #5f6b63;   /* muted */
+    border-radius: 4px;
+    background: #ffffff;         /* surface */
+}
+
+.distance-form button {
+    font: inherit;
+    padding: 0.4rem 1rem;
+    color: #ffffff;
+    background: #0b6357;         /* accent */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.distance-form button:hover,
+.distance-form button:focus {
+    background: #08453d;         /* darker accent */
+}
+
+/* Visible keyboard focus, as in A1 */
+.distance-form input:focus,
+.distance-form button:focus {
+    outline: 3px solid #0b6357;
+    outline-offset: 2px;
+}

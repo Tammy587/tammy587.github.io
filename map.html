@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Parksville Beach on a map</title>
+    <meta name="description" content="A street map of Parksville Beach, British Columbia, from OpenStreetMap, with a 3D map pin drawn over it in Three.js.">
+    <!-- Assignment 2: a Leaflet map with a see-through Three.js layer on
+         top, built from Example A. style.css (my A1 palette and fonts)
+         loads before map.css, so map.css only adds the map's own rules. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="map.css">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+    <script type="module" src="map.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to the map</a>
+
+    <header>
+        <h1>Parksville Beach</h1>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <p>It's where I spend time with my girlfriend, and a really cool
+            spot to chill and watch the ocean.</p>
+        <div class="map-wrap">
+            <div id="map" aria-describedby="map-description"></div>
+            <canvas id="scene" aria-hidden="true"></canvas>
+        </div>
+
+        <!-- The form never sends anything to a server: map.js stops the
+             submit and looks the code up itself. -->
+        <form id="distance-form" class="distance-form">
+            <label for="postcode">How far are you from the beach? Type the
+                first three characters of your postal code (like V9P).</label>
+            <div class="distance-row">
+                <input id="postcode" name="postcode" type="text" required
+                    pattern="[A-Za-z][0-9][A-Za-z]" maxlength="3"
+                    autocomplete="off"
+                    title="A letter, a number and a letter, like V9P">
+                <button type="submit">How far?</button>
+            </div>
+        </form>
+        <p id="distance-result" aria-live="polite"></p>
+        <p id="map-description">A street map of Parksville Beach, on the
+            east coast of Vancouver Island. A green map
+            pin hops gently on the beach, and a ring keeps growing out from
+            its point and fading away. The pin stays on the beach when the
+            map moves. Below the map, a form takes the first three
+            characters of a Canadian postal code, adds a round marker for
+            that area, draws a green driving route from there to the beach,
+            and says how far it is in a straight line and by road. Drag the map or use the arrow keys to move it, and
+            the + and - keys to zoom.</p>
+    </main>
+
+    <footer>
+        <p>The map tiles come from OpenStreetMap's servers, so they receive
+            the address of each visitor's computer, as any website does.
+            Map data &copy;
+            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap
+            contributors</a>. The distance form sends the three characters
+            you type to Zippopotam (api.zippopotam.us) to find where that
+            area is, then sends the location of that area to OSRM
+            (router.project-osrm.org) to find the driving route.</p>
+    </footer>
+</body>
+</html>
