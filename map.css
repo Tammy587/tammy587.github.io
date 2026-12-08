@@ -7,15 +7,6 @@ footer a {
     color: #ffffff;
 }
 
-.skip {
-    position: absolute;
-    left: -9999px;
-}
-
-.skip:focus {
-    position: static;
-}
-
 /* The map and the 3D layer share one box. The canvas sits on top of the
    map and lets every click and drag through to it. */
 .map-wrap {
